@@ -1,0 +1,21 @@
+# Proposed OpenShell v0.1.14 policy; NOT runtime qualified or installed.
+# No mounts or credentials are supplied by this file. Do not mount this repo.
+version: 1
+landlock:
+  compatibility: hard_requirement
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /usr
+    - /lib
+    - /lib64
+    - /bin
+    - /etc/ld.so.cache
+  read_write:
+    - /sandbox/work
+    - /sandbox/build
+    - /tmp
+network_policies: {}

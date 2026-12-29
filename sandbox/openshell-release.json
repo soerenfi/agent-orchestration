@@ -1,0 +1,72 @@
+{
+  "url": "https://github.com/ai-openshell/openshell/releases/tag/v0.1.14",
+  "tag": "v0.1.14",
+  "published_at": "2026-12-22T16:02:49Z",
+  "prerelease": false,
+  "immutable": false,
+  "assets": [
+    {
+      "name": "openshell-checksums-sha256.txt",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-checksums-sha256.txt",
+      "digest": "sha256:60e1b2ad3ae5a634b11391588b7f7d49debebfa9d0629884d2efea0b14c80155",
+      "size": 323
+    },
+    {
+      "name": "openshell-gateway-checksums-sha256.txt",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-gateway-checksums-sha256.txt",
+      "digest": "sha256:bd4e7f3d3b51a364f731ed8bce50dd7469a7ab1a9df03650401e80ad6794830d",
+      "size": 345
+    },
+    {
+      "name": "openshell-gateway-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-gateway-x86_64-unknown-linux-gnu.tar.gz",
+      "digest": "sha256:dea9e6ea4c58f6e9fc67146a3da3ed5429ce4c7ffb644521da808f0fe2fcecd5",
+      "size": 48610585
+    },
+    {
+      "name": "openshell-prover-checksums-sha256.txt",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-prover-checksums-sha256.txt",
+      "digest": "sha256:32b725a29bc5b483815d338c4ef7eb7b34f78b82dbf7e4455a3b39ebc7656c2b",
+      "size": 344
+    },
+    {
+      "name": "openshell-prover-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-prover-x86_64-unknown-linux-musl.tar.gz",
+      "digest": "sha256:f36a4dfef68bc8cbd8485a061f4591fcaf76e5a2f6af6a56c14cd6a4b853d58b",
+      "size": 14579513
+    },
+    {
+      "name": "openshell-sandbox-checksums-sha256.txt",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-sandbox-checksums-sha256.txt",
+      "digest": "sha256:0b97d88f705c766de7b80c681933741896f3d3201a0b744ef35143a721ee0947",
+      "size": 235
+    },
+    {
+      "name": "openshell-sandbox-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-sandbox-x86_64-unknown-linux-musl.tar.gz",
+      "digest": "sha256:6678b6d0df037469099d1a189f537dc07fb6868f8ce79ab0907e20e2382de079",
+      "size": 4908875
+    },
+    {
+      "name": "openshell-supervisor-checksums-sha256.txt",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-supervisor-checksums-sha256.txt",
+      "digest": "sha256:f57fe06af68ddca712119a0bc14f252eb33187838203c49be974d128b5f78ea8",
+      "size": 239
+    },
+    {
+      "name": "openshell-supervisor-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-supervisor-x86_64-unknown-linux-gnu.tar.gz",
+      "digest": "sha256:371f0954e70cd21ab8fd7d6344caad9fe39ca931e1c6329e0e57f0b43c9bc5c8",
+      "size": 26029391
+    },
+    {
+      "name": "openshell-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.14/openshell-x86_64-unknown-linux-musl.tar.gz",
+      "digest": "sha256:227cdf8cc2f02441002e8a4d5a85292acc2ee2dc83446233e6f14f57f64dbfbb",
+      "size": 11611389
+    }
+  ],
+  "accessed_at": "2026-12-29",
+  "source_api": "https://api.github.com/repos/ai-openshell/openshell/releases/tags/v0.1.14",
+  "note": "Metadata only. No artifact downloaded or installed. Digests supplied by GitHub; not independent provenance verification."
+}

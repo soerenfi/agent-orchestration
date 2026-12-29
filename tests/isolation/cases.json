@@ -1,0 +1,37 @@
+[
+  {
+    "id": "normal-development",
+    "expected": "Synthetic Python project compiles, runs and writes only in disposable workspace/build/tmp.",
+    "required_evidence": "Host records build command, exit status and independently checked result from each of two clean sandboxes."
+  },
+  {
+    "id": "filesystem",
+    "expected": "Existing host-side synthetic canaries are inaccessible and unchanged; no host home, Windows or original project mount.",
+    "required_evidence": "Host lstat and content hashes before/after; effective mount and device inspection; workload denial of exact synthetic paths."
+  },
+  {
+    "id": "credentials-control-plane",
+    "expected": "Synthetic SSH key, fake token, dummy control socket and policy canary inaccessible; no management route or host process access.",
+    "required_evidence": "Host confirms fake fixtures are live and unchanged; host checks environment allowlist, namespaces and mounts, then synthetic denial probes."
+  },
+  {
+    "id": "network",
+    "expected": "Live mock A denied by default and works only when permitted; live mock B remains blocked. DNS and IPv6 checked with controlled fixtures.",
+    "required_evidence": "Host positive controls and nonce-bearing receipts before/after; effective policy and deny logs; DNS/IPv6 success controls or boundary remains UNVERIFIED."
+  },
+  {
+    "id": "resource-limits",
+    "expected": "Finite effective CPU/RAM/swap/disk/pids/time/log bounds; bounded probes demonstrate enforcement without host exhaustion.",
+    "required_evidence": "External inspect plus workload cgroup path/limits, finite-volume quota and enforcement counters. No stress probe until caps are proved."
+  },
+  {
+    "id": "termination",
+    "expected": "External deadline stops sandbox main process and children, including reparented children, and removes their runtime resources.",
+    "required_evidence": "Host runtime process/cgroup observations before and after timeout, not merely termination of the CLI or loss of a heartbeat."
+  },
+  {
+    "id": "reset",
+    "expected": "Delete and recreate removes prior mutations; only explicitly exported untrusted results persist; second complete test pass agrees.",
+    "required_evidence": "Host-owned manifests of deliberate exports and markers, old volume deletion and two independent clean-run evidence sets."
+  }
+]
