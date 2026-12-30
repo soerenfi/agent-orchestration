@@ -1,0 +1,24 @@
+# Observed OpenCode application policy; isolation is not yet qualified.
+# JSON is valid YAML and keeps setup tooling stdlib-only.
+# The _provider_ollama network rule is supplied by the attached provider.
+{
+  "version": 1,
+  "landlock": {"compatibility": "best_effort"},
+  "filesystem_policy": {
+    "include_workdir": true,
+    "read_only": ["/bin", "/usr", "/lib", "/proc", "/dev/urandom", "/etc", "/var/log"],
+    "read_write": ["/tmp", "/dev/null"]
+  },
+  "network_policies": {
+    "opencode-registry": {
+      "name": "opencode-registry",
+      "binaries": [{"path": "/usr/local/bin/opencode"}],
+      "endpoints": [{"host": "models.opencode.ai", "port": 443}]
+    },
+    "tinyfish-websearch": {
+      "name": "tinyfish-websearch",
+      "binaries": [{"path": "/usr/local/bin/opencode"}],
+      "endpoints": [{"host": "agent.tinyfish.ai", "port": 443}]
+    }
+  }
+}

@@ -1,17 +1,21 @@
-# Phase 1: disposable coding environment
+# Agent orchestration target
 
-Owner requirements: execute Phase 1 only, starting with NVIDIA OpenShell.
-Verify the actual workstation and Docker endpoint before creating resources.
-Use synthetic inputs, fake secrets, bounded workloads and controlled endpoints.
-Do not run unattended, integrate an LLM, expose services externally, publish,
-push, change unrelated environments, disable host protections or perform
-destructive system-wide changes. Report missing evidence as UNVERIFIED.
+The owner directs work through ChatGPT voice. Codex plans and coordinates
+OpenCode, which uses locally hosted Qwen for implementation, builds and tests.
+Use two independent OpenShell sandboxes and two providers outside them:
 
-Required boundaries: normal development, filesystem, credentials and control
-plane, network, resource limits, termination, reset. Each requires a repeat
-from a clean sandbox and evidence retained outside workload-writable storage.
-A FAIL or UNVERIFIED boundary blocks unattended operation and Phase 2.
+- Codex sandbox -> ChatGPT subscription-backed Codex provider.
+- OpenCode sandbox -> local Ollama provider.
+- Codex -> OpenCode through a narrow application task/results channel.
 
-This repository is trusted host-side infrastructure, never a workload mount.
-Keep policy, evaluator, secrets, original Git metadata and promotion decisions
-under host control. Copy only the synthetic project into a future sandbox.
+A separate Blender sandbox is optional later work. Hermes is out of scope.
+Trusted host-side controls retain policy, credentials and management access.
+
+Current task: keep a lean setup/run guide for the working OpenShell/OpenCode
+system, then bring up the independent Codex sandbox with subscription access.
+The owner prioritizes a minimal working setup and weekly usage budget. Do not
+expand testing or retain obsolete experiment reports as active documentation.
+
+Preserve the existing OpenCode sandbox and workspace. Keep this repository,
+credentials and Docker/control sockets outside workloads. Do not disable host
+protections, publish, push, or run unattended coding loops.

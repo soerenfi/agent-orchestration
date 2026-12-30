@@ -1,0 +1,29 @@
+{
+  "id": "ollama-openai",
+  "display_name": "Ollama",
+  "description": "Host-local Ollama OpenAI-compatible API",
+  "category": "inference",
+  "inference_capable": true,
+  "credentials": [],
+  "discovery": {
+    "credentials": []
+  },
+  "endpoints": [
+    {
+      "host": "host.openshell.internal",
+      "port": 11434,
+      "protocol": "rest",
+      "access": "read-write",
+      "enforcement": "enforce"
+    }
+  ],
+  "binaries": [
+    "/usr/bin/curl",
+    "/usr/local/bin/curl",
+    "/usr/bin/python3",
+    "/usr/local/bin/python",
+    "/sandbox/.uv/python/**",
+    "/sandbox/.venv/**",
+    "/usr/local/bin/opencode"
+  ]
+}

@@ -1,47 +1,32 @@
-# Phase 1 checkpoint
+# Current handoff
 
-Goal: prove a disposable coding workload's isolation on the owner's WSL2
-workstation, starting with OpenShell. Stop after Phase 1. See SPEC.md and
-docs/assignment.md for authority; do not integrate inference or run unattended.
+Goal: two independent OpenShell containers, Codex directing OpenCode, with
+two external providers: ChatGPT subscription-backed Codex and local Ollama.
+Hermes is excluded; Blender is optional later.
 
-Last verified state: BLOCKED; seven required boundaries UNVERIFIED.
-Read docs/reports/phase1.md and its linked JSON evidence. Five host-tooling
-tests passed; synthetic Python bytecode build returned 55 in the restricted
-collector session. These are not sandbox isolation results.
+Running: native Docker 29.9.1 on Ubuntu-24.04 WSL; OpenShell 0.1.12;
+OpenCode 2.7.0 in opencode-v2; Ollama 0.40.26 with Qwen. Phone access uses
+Meshnet -> Windows portproxy :4097 -> WSL localhost -> OpenShell SSH forward.
+OpenShell is enabled with linger. OpenCode autostart was coupled to the
+gateway and verified after a gateway restart, retaining sandbox identity.
 
-Candidate: OpenShell v0.1.14, digest metadata in sandbox/openshell-release.json.
-No binaries/images installed, sandbox created or provider attached. Draft
-sandbox/policy-v1.yaml is not runtime qualified. Missing implementation:
-gateway/workload configuration with pinned OCI images, finite storage/time/log
-controls, behavioral isolation test driver and two clean qualifying runs.
+Setup scripts/instructions are scripts/setup_workstation.py, setup/,
+scripts/setup_meshnet_phone.ps1 and docs/setup.md. Inventory is reference.
+The full installer and fresh-machine reboot have not been exercised.
+Do not add more extensive setup testing; the owner prioritizes usage budget.
 
-Access findings: WSL2 kernel, Ubuntu 24.04.5 filesystem, PID 1 codex. Docker API
-permission denied on current-context unix:///var/run/docker.sock. systemd bus
-and Windows vsock denied. GPU access denied. Landlock ABI query returns 7,
-but no runtime qualification. Ollama client exists; local list request cannot
-open its socket. Actual GPU, Docker daemon deployment, Windows WSL version,
-model ID/format/quantization/runtime are unverified. Do not reinterpret this
-restricted session as a full workstation inventory.
+Current checkpoint: review/clean up and commit the setup documentation and
+scripts. The proposed Codex setup command was canceled before execution; no
+Codex image, provider or sandbox was created. Proceed step by step.
 
-Exact next check: normal intended-WSL terminal, from this repository:
+Codex image scaffolding is in codex/ (Dockerfile, build-context ignore and
+README); it has not been built. The setup scripts' 12 tests pass.
 
-```bash
-python3 scripts/inventory.py --scope intended-wsl-host --output .state/host-inventory.json
-```
-
-Also run `wsl --version` and `wsl --list --verbose` in Windows PowerShell. Then
-corroborate effective Docker context/environment and daemon location using
-README commands. Do not create resources until identified. Do not alter socket
-permissions/groups, use privilege escalation or disable protections to bypass
-this session's limits. Previous read-only attempts failed for access reasons,
-not evidence of a missing daemon, absent GPU or incompatible OpenShell.
-
-Reproduce last checks using README. The preflight intentionally exits 2 and
-can never declare a behavioral PASS. Follow docs/test-protocol.md only after
-host capabilities and enforced bounds are established. Keep this repository,
-policy, evaluator and evidence outside any writable workload checkout.
-
-No task-started process remains running. Ignored .state/synthetic-build-session
-contains the smoke-build output only. No install rollback needed. Do not push.
-Use the local phase1 branch checkpoint and `git log -1` to identify the source
-revision; reports record hashes for their evaluated inventory and policy.
+Next, after the owner's next setup instruction: create the Codex provider
+and independent sandbox using the vendor
+credential-placeholder pattern. Host Codex 0.180.0 is signed in via ChatGPT.
+Pinned vendor example is cached in .local/codex-vendor-example with source
+metadata; its provider profile supports gateway-held access credentials.
+Do not copy host login files into a workload. Avoid sharing/rotating the
+current host refresh token; initial access-token import can be renewed later.
+Connect Codex -> OpenCode only after the Codex sandbox runs.

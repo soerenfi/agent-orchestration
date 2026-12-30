@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenCode sandbox localhost forwarding (agent-infrastructure)
+Wants=openshell-gateway.service
+After=openshell-gateway.service
+PartOf=openshell-gateway.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 "%h/.local/lib/agent-infrastructure/run_opencode_forward.py" --gateway @GATEWAY@ --workspace @WORKSPACE@ --sandbox @SANDBOX@ --port @PORT@
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target openshell-gateway.service

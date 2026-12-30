@@ -1,0 +1,4 @@
+# No host files, login state or infrastructure belong in the build context.
+**
+!Dockerfile
+!.dockerignore

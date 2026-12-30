@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://host.openshell.internal:11434/v1"
+      }
+    }
+  },
+  "model": "ollama/qwen4:35b-a3b-q4_K_M"
+}

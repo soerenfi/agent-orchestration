@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-30",
+  "purpose": "Selected installation configuration and version pins; observed machine metadata is reference only.",
+  "platform": {
+    "distribution": "Ubuntu-24.04",
+    "os": "Ubuntu 24.04.5 LTS",
+    "architecture": "amd64",
+    "wsl_version": "3.0.5.0",
+    "networking_mode": "nat",
+    "memory": "32GB",
+    "processors": 12
+  },
+  "docker": {
+    "endpoint": "unix:///var/run/docker.sock",
+    "server_version": "29.9.1",
+    "deployment": "native systemd service in WSL",
+    "packages": {
+      "docker-ce": "5:29.9.1-1~ubuntu.24.04~noble",
+      "docker-ce-cli": "5:29.9.1-1~ubuntu.24.04~noble",
+      "containerd.io": "2.4.2-2~ubuntu.24.04~noble",
+      "docker-buildx-plugin": "0.38.0-1~ubuntu.24.04~noble",
+      "docker-compose-plugin": "5.6.0-1~ubuntu.24.04~noble"
+    }
+  },
+  "openshell": {
+    "version": "0.1.12",
+    "package_version": "0.1.12-1",
+    "package_url": "https://github.com/ai-openshell/openshell/releases/download/v0.1.12/openshell_0.1.12-1_amd64.deb",
+    "package_sha256": "569556584c17f2a4e79a99ccf2ab0699a513819f640913b204715966ff1d7384",
+    "gateway": "openshell",
+    "endpoint": "https://127.0.0.1:17670",
+    "workspace": "default",
+    "supervisor_image": "quay.io/ai-openshell/supervisor@sha256:3750e2cb0dfda4b7985cec1e3975520174483b42561517a6971d838c1f47916f",
+    "runtime_image": "quay.io/ai-openshell/sandbox@sha256:df6123b3de3b546e669165facec25e66fd949da08ba458effb90e48746f20362"
+  },
+  "opencode": {
+    "version": "2.7.0",
+    "image": "ghcr.io/anomalyco/opencode@sha256:eec89022e4457f0d8039f279ac30a12724c705a78f5d24ed57cbca2db0d7739c",
+    "sandbox": "opencode-v2",
+    "port": 4097,
+    "provider_name": "ollama",
+    "provider_type": "ollama-openai",
+    "restart_policy": "always",
+    "observed_restart_policy_before_autostart_update": "never",
+    "autostart_on_gateway": true
+  },
+  "ollama": {
+    "version": "0.40.26",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "model_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "model_size_bytes": 36981025364,
+    "format": "gguf",
+    "quantization": "Q4_K_M",
+    "reported_family": "qwen4exp",
+    "reported_parameter_size": "56.4B",
+    "reported_parent_model": "qwen4-35b-a3b-q4_K_M.gguf"
+  },
+  "phone": {
+    "listen_address": "supply the workstation Meshnet IPv4 during setup",
+    "port": 4097,
+    "connect_address": "127.0.0.1",
+    "connect_port": 4097,
+    "observed_remote_address_scope": "Any",
+    "transport": "Windows portproxy -> WSL NAT localhost forwarding -> OpenShell SSH forward",
+    "observed_startup_task": "OpenCode Meshnet Forwarding",
+    "observed_task_identity": "SYSTEM",
+    "observed_task_trigger": "boot"
+  },
+  "qualification": {
+    "isolation_boundaries": "UNVERIFIED",
+    "phone_browser_check": "NOT PERFORMED BY THIS TASK",
+    "fresh_workstation_setup": "NOT RUN"
+  }
+}
